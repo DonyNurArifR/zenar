@@ -12,3 +12,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "1"
 chrono = "0.4"
+
+# Benchmark-only heap accounting. Off by default, so every normal build, test and benchmark uses the system allocator.
+# Enabled only for the heap-measuring runs of the benchmark suite (see benchmarks/run_validation.sh).
+[features]
+bench-heap = []
