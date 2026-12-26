@@ -20,7 +20,7 @@ const REOPENS: usize = 10;
 const SEARCHES: u64 = 200;
 
 fn docs_log(root: &Path) -> PathBuf {
-    root.join("docs").join("c.zdocs")
+    root.join("docs").join("c.cdocs")
 }
 
 fn copy_dir(from: &Path, to: &Path) {

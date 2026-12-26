@@ -602,7 +602,7 @@ fn main() {
     vmmap(&vm(0));
 
     if a.mode == "turbovec" {
-        let index = root.join("vectors").join("c.zvec");
+        let index = root.join("vectors").join("c.cvec");
         for c in 1..=a.cycles {
             track::reset_peak();
             let before = counts();
