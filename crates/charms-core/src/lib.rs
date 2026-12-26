@@ -16,9 +16,22 @@ mod recovery;
 pub mod storage;
 pub mod value;
 
+/// Heap accounting for benchmarks: the same file the suite example uses. Only with the `bench-heap` feature.
+#[cfg(all(test, feature = "bench-heap"))]
+#[path = "../examples/suite/heap.rs"]
+mod heap;
+
 /// Test-only workload benchmarks of concurrent search and write (ignored by default).
 #[cfg(test)]
 mod bench_search;
+
+/// Internal part of the benchmark suite: in-crate measurements (test-only, ignored by default).
+#[cfg(test)]
+mod suite_internal;
+
+#[cfg(test)]
+#[path = "../examples/suite/phase.rs"]
+mod phase;
 
 pub use collection::{
     Collection, GROUP_BUCKETS, Hit, LockEvent, Record, RecoveryReport, Retrieval, VectorStorage,
